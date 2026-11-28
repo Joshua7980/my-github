@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="wiseSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#040914"/>
+      <stop offset="60%" stop-color="#0a1d35"/>
+      <stop offset="100%" stop-color="#122e50"/>
+    </linearGradient>
+    <radialGradient id="starGlowW" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#ffeaa7" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#f8b229" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#f8b229" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="600" height="420" fill="url(#wiseSky)" rx="16"/>
+
+  <!-- Star of Bethlehem at top right directing the Magi -->
+  <g transform="translate(510, 60)">
+    <circle cx="0" cy="0" r="55" fill="url(#starGlowW)"/>
+    <path d="M0,-45 L3,-8 L25,0 L3,8 L0,45 L-3,8 L-25,0 L-3,-8 Z" fill="#ffffff"/>
+    <path d="M-18,-18 L-2,-4 L-4,-2 Z" fill="#fff3a8"/>
+    <path d="M18,-18 L2,-4 L4,-2 Z" fill="#fff3a8"/>
+    <path d="M-18,18 L-2,4 L-4,2 Z" fill="#fff3a8"/>
+    <path d="M18,18 L2,4 L4,2 Z" fill="#fff3a8"/>
+    <circle cx="0" cy="0" r="4.5" fill="#ffffff"/>
+  </g>
+
+  <!-- Distant Stars -->
+  <g fill="#fff" opacity="0.65">
+    <circle cx="60" cy="40" r="1.2"/><circle cx="130" cy="90" r="1.5"/>
+    <circle cx="210" cy="50" r="1.1"/><circle cx="300" cy="70" r="1.4"/>
+    <circle cx="390" cy="35" r="1.6"/><circle cx="450" cy="110" r="1.2"/>
+  </g>
+
+  <!-- Desert Rolling Dunes Background -->
+  <path d="M0,290 Q200,240 420,280 T600,265 L600,420 L0,420 Z" fill="#071322" opacity="0.75"/>
+  <path d="M0,335 Q220,295 480,330 T600,315 L600,420 L0,420 Z" fill="#040b15"/>
+
+  <!-- Desert Palm Trees Silhouettes on left -->
+  <g fill="#02060c">
+    <path d="M50,370 Q45,290 60,225 Q63,290 62,370 Z"/>
+    <path d="M60,225 Q40,210 15,218 Q40,220 60,225 Z"/>
+    <path d="M60,225 Q45,190 25,185 Q45,200 60,225 Z"/>
+    <path d="M60,225 Q60,175 55,165 Q65,185 60,225 Z"/>
+    <path d="M60,225 Q80,185 100,180 Q85,200 60,225 Z"/>
+    <path d="M60,225 Q95,205 115,215 Q85,220 60,225 Z"/>
+  </g>
+
+  <!-- THREE WISE MEN (Magi on Camels) -->
+  <g fill="#02060d">
+    <!-- MAGI 1 (Lead King - Melchior pointing to the Star) -->
+    <g transform="translate(360, 160)">
+      <!-- Camel -->
+      <path d="M15,115 C25,80 50,75 65,95 C75,80 100,80 108,105 C115,120 115,145 95,155 C70,165 25,160 15,115 Z"/>
+      <path d="M98,115 C108,95 116,65 125,50 C128,45 138,40 144,43 C148,46 148,52 142,56 C135,62 128,75 120,95 C115,115 110,130 105,140 Z"/>
+      <path d="M140,41 Q143,36 146,39 Q145,43 141,45 Z"/>
+      <!-- Legs -->
+      <path d="M102,145 L110,205 L116,205 L113,148 Z"/>
+      <path d="M92,150 L98,203 L104,203 L99,150 Z"/>
+      <path d="M30,145 L20,180 L22,205 L27,205 L26,181 L38,145 Z"/>
+      <path d="M42,148 L35,183 L37,205 L42,205 L41,183 L50,148 Z"/>
+      <path d="M16,120 Q10,135 12,152 Q15,152 18,135 Z"/>
+      <!-- Rider -->
+      <path d="M52,85 C55,60 62,48 70,45 C78,48 82,60 84,85 Z"/>
+      <circle cx="70" cy="38" r="7"/>
+      <path d="M64,33 L67,28 L70,32 L73,28 L76,33 Z" fill="#ffd700"/>
+      <!-- Pointing arm -->
+      <path d="M75,50 Q94,40 114,32 Q112,36 94,45 Q76,55 75,50 Z"/>
+      <path d="M72,58 Q100,65 135,52" stroke="#02060d" stroke-width="1.5" fill="none"/>
+    </g>
+
+    <!-- MAGI 2 (Middle King - Caspar carrying Gold / Treasure) -->
+    <g transform="translate(225, 180)">
+      <path d="M15,115 C25,80 50,75 65,95 C75,80 100,80 108,105 C115,120 115,145 95,155 C70,165 25,160 15,115 Z"/>
+      <path d="M98,115 C108,95 116,65 125,50 C128,45 138,40 144,43 C148,46 148,52 142,56 C135,62 128,75 120,95 C115,115 110,130 105,140 Z"/>
+      <path d="M140,41 Q143,36 146,39 Q145,43 141,45 Z"/>
+      <path d="M100,145 L106,195 L111,195 L108,148 Z"/>
+      <path d="M90,150 L95,193 L100,193 L96,150 Z"/>
+      <path d="M30,145 L22,175 L24,195 L29,195 L28,177 L38,145 Z"/>
+      <path d="M42,148 L36,177 L38,195 L43,195 L42,177 L50,148 Z"/>
+      <path d="M16,120 Q10,135 12,150 Q15,150 18,135 Z"/>
+      <!-- Rider -->
+      <path d="M52,85 C55,62 62,50 70,48 C78,50 82,62 84,85 Z"/>
+      <circle cx="70" cy="40" r="6.5"/>
+      <path d="M64,38 Q70,30 76,38 Z"/>
+      <!-- Hands holding gold chest -->
+      <path d="M74,56 Q85,58 88,65 Q80,68 72,62 Z"/>
+      <rect x="85" y="58" width="9" height="7" rx="1" fill="#ffd700"/>
+      <path d="M70,60 Q98,66 135,52" stroke="#02060d" stroke-width="1.5" fill="none"/>
+    </g>
+
+    <!-- MAGI 3 (Third King - Balthazar) -->
+    <g transform="translate(100, 200)">
+      <path d="M15,115 C25,80 50,75 65,95 C75,80 100,80 108,105 C115,120 115,145 95,155 C70,165 25,160 15,115 Z"/>
+      <path d="M98,115 C108,95 116,65 125,50 C128,45 138,40 144,43 C148,46 148,52 142,56 C135,62 128,75 120,95 C115,115 110,130 105,140 Z"/>
+      <path d="M140,41 Q143,36 146,39 Q145,43 141,45 Z"/>
+      <path d="M100,145 L105,185 L110,185 L107,148 Z"/>
+      <path d="M90,150 L94,183 L99,183 L95,150 Z"/>
+      <path d="M30,145 L22,170 L24,185 L29,185 L28,173 L38,145 Z"/>
+      <path d="M42,148 L36,173 L38,185 L43,185 L42,173 L50,148 Z"/>
+      <path d="M16,120 Q10,135 12,148 Q15,148 18,135 Z"/>
+      <!-- Rider -->
+      <path d="M52,85 C55,62 62,52 70,50 C78,52 82,62 84,85 Z"/>
+      <circle cx="70" cy="42" r="6.5"/>
+      <path d="M64,36 L70,30 L76,36 Z" fill="#ffd700"/>
+      <path d="M70,60 Q98,66 135,52" stroke="#02060d" stroke-width="1.5" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Title Badge -->
+  <g transform="translate(300, 395)" text-anchor="middle">
+    <text font-family="'Noto Sans KR', sans-serif" font-size="14" font-weight="700" fill="#f8b229" letter-spacing="1">
+      동방 박사들의 여정 · The Journey of the Magi
+    </text>
+  </g>
+</svg>
