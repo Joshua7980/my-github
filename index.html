@@ -3,343 +3,525 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merry Christmas & Happy Holidays 🎄</title>
-  <!-- Google Fonts -->
+  <title>성탄의 밤 — The Holy Nativity &amp; Christmas 2026</title>
+  <meta name="description" content="베들레헴의 별빛 아래 아기 예수님의 탄생과 동방 박사들의 경배를 기리는 프리미엄 크리스마스 원페이지 경험">
+  <meta property="og:title" content="성탄의 밤 — The Holy Nativity &amp; Christmas 2026">
+  <meta property="og:description" content="베들레헴의 별빛과 따뜻한 겨울 감성이 담긴 성탄절 인터랙티브 원페이지">
+  <!-- Branded SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050608'/%3E%3Cpath d='M16 4l2.2 8.8L27 16l-8.8 3.2L16 28l-2.2-8.8L5 16l8.8-3.2z' fill='%23D9A441'/%3E%3C/svg%3E">
+  <!-- Korean Standard Font: Pretendard -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+  <!-- English Display Font: Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- Custom CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Iconify Solar Icon Set -->
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Background Snow Canvas -->
-  <canvas id="snowCanvas"></canvas>
-  
-  <!-- Canvas Confetti for Celebrations -->
-  <canvas id="confettiCanvas"></canvas>
-
-  <!-- Flying Santa Silhouette -->
-  <div class="santa-sleigh" id="santaSleigh">
-    <div class="santa-wrapper">
-      <span class="reindeer">🦌🦌🦌</span>
-      <span class="sleigh">🛷🎅</span>
-      <span class="sparkle-tail">✨✨</span>
-    </div>
+  <!-- Ambient Mesh Gradient Orbs (Fixed Background Layer) -->
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="mesh-orb orb-1"></div>
+    <div class="mesh-orb orb-2"></div>
+    <div class="mesh-orb orb-3"></div>
   </div>
 
-  <!-- Navigation Bar -->
-  <header class="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="brand-logo">
-        <span class="logo-icon">🎄</span>
-        <span class="logo-text">Merry Holiday</span>
+  <!-- Subtle Film Grain Noise Overlay (Fixed, pointer-events: none) -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Background Snowfall Canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Celebration Confetti Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Glass Pill Navigation -->
+  <header class="floating-nav-wrapper">
+    <nav class="floating-nav" aria-label="주요 메뉴">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <iconify-icon icon="solar:star-shine-bold-duotone"></iconify-icon>
+        </span>
+        <span class="brand-name">NOEL 2026</span>
       </a>
 
-      <nav class="nav-links">
-        <a href="#nativity"><i class="fa-solid fa-star"></i> 예수님 탄생</a>
-        <a href="#countdown"><i class="fa-regular fa-clock"></i> 카운트다운</a>
-        <a href="#gift-section"><i class="fa-solid fa-gift"></i> 선물 상자</a>
-        <a href="#wish-section"><i class="fa-solid fa-tree"></i> 소원 트리</a>
-        <a href="#card-section"><i class="fa-solid fa-envelope-open-text"></i> 축하 카드</a>
-      </nav>
+      <div class="nav-menu">
+        <a href="#nativity">예수님 탄생</a>
+        <a href="#countdown">카운트다운</a>
+        <a href="#gift-section">선물 상자</a>
+        <a href="#wish-section">소원 트리</a>
+        <a href="#card-section">축하 카드</a>
+      </div>
 
-      <div class="nav-actions">
-        <!-- BGM Synth Player Toggle -->
-        <button id="bgmToggleBtn" class="btn-sound" title="캐롤 배경음악 켜기/끄기">
-          <i class="fa-solid fa-volume-xmark" id="bgmIcon"></i>
-          <span class="btn-text">BGM OFF</span>
+      <div class="nav-controls">
+        <button id="bgmToggleBtn" class="btn-bgm" type="button" aria-label="캐롤 오르골 배경음악 켜기 또는 끄기">
+          <iconify-icon id="bgmIcon" icon="solar:volume-cross-linear"></iconify-icon>
+          <span class="bgm-label">오르골 OFF</span>
+        </button>
+
+        <button id="mobileMenuBtn" class="btn-mobile-menu" type="button" aria-label="모바일 메뉴 열기" aria-expanded="false">
+          <iconify-icon icon="solar:hamburger-menu-linear"></iconify-icon>
         </button>
       </div>
-    </div>
+    </nav>
   </header>
 
+  <!-- Mobile Full-Screen Glass Overlay Menu -->
+  <div id="mobileMenuOverlay" class="mobile-overlay" aria-hidden="true">
+    <button id="mobileMenuClose" class="mobile-close-btn" type="button" aria-label="모바일 메뉴 닫기">
+      <iconify-icon icon="solar:close-circle-linear"></iconify-icon>
+    </button>
+    <nav class="mobile-nav-links" aria-label="모바일 메뉴">
+      <a href="#hero" style="--index: 0">처음으로</a>
+      <a href="#nativity" style="--index: 1">예수님 탄생</a>
+      <a href="#countdown" style="--index: 2">성탄 카운트다운</a>
+      <a href="#gift-section" style="--index: 3">선물 상자</a>
+      <a href="#wish-section" style="--index: 4">소원 트리</a>
+      <a href="#card-section" style="--index: 5">축하 카드 만들기</a>
+    </nav>
+  </div>
+
   <main>
-    <!-- 1. Hero Section -->
+    <!-- ===================================================
+         1. Editorial Split Hero Section (min-height: 100dvh)
+         =================================================== -->
     <section id="hero" class="hero-section">
-      <div class="hero-aurora"></div>
-      
-      <div class="hero-content">
-        <div class="holiday-badge">
-          <span class="badge-dot"></span> 2026 Winter Holiday Edition
-        </div>
-        
-        <h1 class="hero-title">
-          <span class="christmas-font title-accent">Merry Christmas</span>
-          <span class="title-sub">& Happy New Year</span>
-        </h1>
-        
-        <p class="hero-desc">
-          하얀 눈꽃과 따뜻한 불빛이 반짝이는 크리스마스 매직!<br>
-          소중한 사람들과 함께 행복과 온기가 가득한 성탄절을 맞이해보세요.
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="#nativity" class="cta-btn nativity-btn">
-            <i class="fa-solid fa-star"></i> 예수님 탄생 이야기
-          </a>
-          <a href="#gift-section" class="cta-btn primary-btn">
-            <i class="fa-solid fa-gift"></i> 깜짝 선물 열어보기
-          </a>
-          <a href="#wish-section" class="cta-btn secondary-btn">
-            <i class="fa-solid fa-tree"></i> 소원 빌기
-          </a>
-        </div>
-      </div>
-
-      <!-- Festive String Lights -->
-      <div class="light-strings">
-        <ul class="lightrope">
-          <li></li><li></li><li></li><li></li><li></li>
-          <li></li><li></li><li></li><li></li><li></li>
-          <li></li><li></li><li></li><li></li><li></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 2. The Nativity Scene (예수님의 탄생과 동방 박사들) -->
-    <section id="nativity" class="section-container nativity-section">
-      <div class="section-header">
-        <div class="holy-badge">
-          <i class="fa-solid fa-cross"></i> The Reason for the Season
-        </div>
-        <h2 class="section-title"><i class="fa-solid fa-star"></i> The Holy Nativity</h2>
-        <p class="section-subtitle">가장 낮고 따뜻한 곳으로 오신 아기 예수님의 탄생과 동방 박사들의 거룩한 경배</p>
-      </div>
-
-      <!-- Main Wide Panorama Showcase -->
-      <div class="nativity-hero-card glass-card">
-        <div class="nativity-img-wrapper">
-          <img src="assets/images/nativity_scene.svg" alt="베들레헴의 별빛 아래 마구간의 아기 예수님과 동방 박사들의 경배" class="nativity-panorama-img">
-          <div class="nativity-overlay-glow"></div>
-        </div>
-        <div class="nativity-hero-caption">
-          <h3>"오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라"</h3>
-          <p class="verse-ref">— 누가복음 2장 11절 (Luke 2:11) —</p>
-        </div>
-      </div>
-
-      <!-- Dual Story Cards: 마구간 & 동방 박사들 -->
-      <div class="nativity-dual-grid">
-        <!-- Card 1: 마구간과 아기 예수님 -->
-        <div class="nativity-card glass-card">
-          <div class="card-thumb">
-            <img src="assets/images/manger_scene.svg" alt="마구간의 아기 예수님과 성가족">
+      <div class="container hero-split">
+        <!-- Left Column: Statement Typography & Primary CTAs -->
+        <div class="hero-copy" data-reveal style="--index: 0">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span>THE HOLY NATIVITY · 2026 WINTER EDITION</span>
           </div>
-          <div class="card-desc">
-            <span class="card-tag">🕊️ 구유에 누이신 아기 예수</span>
-            <h4>마구간의 기적 (The Holy Manger)</h4>
-            <p>
-              여관에 머물 방이 없어 가장 낮고 겸손한 말구유에 포대기에 싸여 누이신 평화의 왕 예수님.
-              마리아와 요셉이 온 마음으로 기도하며 사랑의 눈빛으로 아기 예수님을 바라봅니다.
-            </p>
-          </div>
-        </div>
 
-        <!-- Card 2: 동방 박사들의 경배 -->
-        <div class="nativity-card glass-card">
-          <div class="card-thumb">
-            <img src="assets/images/wise_men.svg" alt="별을 따라온 세 명의 동방 박사들">
-          </div>
-          <div class="card-desc">
-            <span class="card-tag">👑 황금과 유향과 몰약</span>
-            <h4>동방 박사들의 여정 (The Magi's Journey)</h4>
-            <p>
-              동방에서 거대한 별의 인도를 받아 사막을 건너온 세 현자(멜키오르, 카스파르, 발타자르).
-              귀한 예물을 드리며 온 인류의 구원자이신 예수님께 엎드려 경배했습니다.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+          <h1 class="hero-headline">
+            <span class="headline-en">Silent Night,</span>
+            <span class="headline-ko">가장 낮은 곳에 임하신<br><span class="text-gold-gradient">성탄의 빛을 기립니다</span></span>
+          </h1>
 
-    <!-- 2. Countdown Section -->
-    <section id="countdown" class="section-container countdown-section">
-      <div class="section-header">
-        <h2 class="section-title"><i class="fa-regular fa-calendar-check"></i> Christmas D-Day</h2>
-        <p class="section-subtitle">성탄절까지 남은 설레는 시간</p>
-      </div>
-
-      <div class="countdown-wrapper glass-card">
-        <div class="timer-box">
-          <div class="number-card" id="cd-days">00</div>
-          <span class="label">DAYS</span>
-        </div>
-        <div class="timer-separator">:</div>
-        <div class="timer-box">
-          <div class="number-card" id="cd-hours">00</div>
-          <span class="label">HOURS</span>
-        </div>
-        <div class="timer-separator">:</div>
-        <div class="timer-box">
-          <div class="number-card" id="cd-minutes">00</div>
-          <span class="label">MINUTES</span>
-        </div>
-        <div class="timer-separator">:</div>
-        <div class="timer-box">
-          <div class="number-card" id="cd-seconds">00</div>
-          <span class="label">SECONDS</span>
-        </div>
-      </div>
-
-      <div class="countdown-msg" id="countdownMessage">
-        🌟 크리스마스의 기적이 곧 찾아옵니다!
-      </div>
-    </section>
-
-    <!-- 3. Magic Gift Box Section -->
-    <section id="gift-section" class="section-container gift-section">
-      <div class="section-header">
-        <h2 class="section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Magic Gift Box</h2>
-        <p class="section-subtitle">선물 상자를 클릭하면 산타의 깜짝 포춘 메시지와 선물이 열려요!</p>
-      </div>
-
-      <div class="gift-showcase glass-card">
-        <div class="gift-box-interactive" id="giftBox" role="button" tabindex="0" title="선물 상자를 클릭해보세요!">
-          <div class="gift-box-lid" id="giftLid">
-            <div class="gift-bow">🎀</div>
-          </div>
-          <div class="gift-box-body">
-            <div class="ribbon-v"></div>
-            <div class="ribbon-h"></div>
-            <span class="gift-hint"><i class="fa-solid fa-hand-pointer"></i> Click Me!</span>
-          </div>
-        </div>
-
-        <!-- Hidden Fortune Card Modal / Pop-out -->
-        <div class="fortune-card hidden" id="fortuneCard">
-          <div class="fortune-badge">🎅 산타의 특별한 메시지</div>
-          <h3 class="fortune-title" id="fortuneTitle">따뜻한 기적</h3>
-          <p class="fortune-text" id="fortuneText">
-            "올 한 해 정말 수고 많으셨어요. 당신의 친절과 따뜻함이 세상을 더 빛나게 만들었습니다. 최고의 크리스마스를 맞이하세요!"
+          <p class="hero-lead">
+            베들레헴의 고요한 밤하늘을 비추던 거룩한 별빛처럼,
+            소중한 사람들과 함께 평화와 온기가 가득한 성탄절을 맞이하세요.
           </p>
-          <div class="fortune-lucky-item">
-            <span class="lucky-label">행운의 아이템:</span>
-            <span class="lucky-value" id="fortuneItem">달콤한 핫초콜릿 ☕</span>
-          </div>
-          <button class="btn-refresh-fortune" id="btnResetGift">
-            <i class="fa-solid fa-rotate-right"></i> 다른 선물 뽑기
-          </button>
-        </div>
-      </div>
-    </section>
 
-    <!-- 4. Interactive Wish Tree & Guestbook Section -->
-    <section id="wish-section" class="section-container wish-section">
-      <div class="section-header">
-        <h2 class="section-title"><i class="fa-solid fa-tree"></i> Christmas Wish Tree</h2>
-        <p class="section-subtitle">당신의 소원을 트리에 걸어보세요. 산타가 들어줄지도 몰라요!</p>
-      </div>
+          <div class="hero-actions">
+            <a href="#nativity" class="cta-pill cta-primary">
+              <span>예수님 탄생 이야기 보기</span>
+              <span class="cta-icon-circle">
+                <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+              </span>
+            </a>
 
-      <div class="wish-grid">
-        <!-- Interactive Tree Graphic & Ornaments -->
-        <div class="tree-container glass-card">
-          <div class="tree-visual">
-            <div class="tree-star" id="treeStar">★</div>
-            <div class="tree-layer layer-1"></div>
-            <div class="tree-layer layer-2"></div>
-            <div class="tree-layer layer-3"></div>
-            <div class="tree-trunk"></div>
-            <!-- Dynamic Ornaments placed on tree -->
-            <div class="tree-decorations" id="treeDecorations"></div>
+            <a href="#gift-section" class="cta-pill cta-ghost">
+              <span>성탄 선물 열어보기</span>
+              <span class="cta-icon-circle">
+                <iconify-icon icon="solar:gift-linear"></iconify-icon>
+              </span>
+            </a>
           </div>
-          <div class="tree-tip">
-            <span>💡 트리의 별(★)을 누르면 전구 색이 바뀌고 종소리가 울립니다!</span>
-          </div>
-        </div>
 
-        <!-- Wish Form & List -->
-        <div class="wish-board glass-card">
-          <form id="wishForm" class="wish-form">
-            <h3><i class="fa-solid fa-pen-nib"></i> 소원 작성하기</h3>
-            <div class="form-row">
-              <input type="text" id="wishAuthor" placeholder="보내는 이 (닉네임)" maxlength="12" required>
-              <select id="wishColor" title="오너먼트 색상 선택">
-                <option value="gold">🟡 골드 볼</option>
-                <option value="red">🔴 루비 레드</option>
-                <option value="emerald">🟢 에메랄드</option>
-                <option value="silver">⚪ 은빛 스노우</option>
-              </select>
+          <!-- Compact Trust / Holiday Metrics Bar -->
+          <div class="hero-meta-strip">
+            <div class="meta-item">
+              <span class="meta-value" id="heroDdayBadge">D-27</span>
+              <span class="meta-label">성탄절까지 남은 날</span>
             </div>
-            <textarea id="wishMessage" placeholder="이루고 싶은 크리스마스 소원을 적어보세요... (최대 100자)" maxlength="100" rows="3" required></textarea>
-            <button type="submit" class="submit-wish-btn">
-              <i class="fa-solid fa-paper-plane"></i> 트리에 소원 걸기
-            </button>
-          </form>
-
-          <div class="wish-list-wrapper">
-            <div class="wish-list-header">
-              <h4>걸려있는 소원들 (<span id="wishCount">0</span>)</h4>
-              <button id="btnClearWishes" class="btn-clear" title="소원 초기화"><i class="fa-solid fa-trash-can"></i></button>
-            </div>
-            <div class="wish-items-scroll" id="wishList">
-              <!-- Dynamically loaded wish items -->
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-value">누가복음 2:14</span>
+              <span class="meta-label">땅에는 평화로다</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 5. Holiday Card Generator Section -->
-    <section id="card-section" class="section-container card-section">
-      <div class="section-header">
-        <h2 class="section-title"><i class="fa-regular fa-envelope"></i> Festive Card Maker</h2>
-        <p class="section-subtitle">소중한 가족과 친구에게 전할 아름다운 크리스마스 카드를 디자인하세요.</p>
-      </div>
-
-      <div class="card-maker-grid">
-        <!-- Editor Controls -->
-        <div class="card-controls glass-card">
-          <h3>카드 꾸미기</h3>
-          <div class="input-group">
-            <label for="cardSender">보내는 사람 (From)</label>
-            <input type="text" id="cardSender" value="산타의 작은 요정" maxlength="20">
-          </div>
-          <div class="input-group">
-            <label for="cardReceiver">받는 사람 (To)</label>
-            <input type="text" id="cardReceiver" value="사랑하는 가족 & 친구들" maxlength="20">
-          </div>
-          <div class="input-group">
-            <label for="cardTheme">카드 테마</label>
-            <div class="theme-picker">
-              <button class="theme-btn active" data-theme="theme-night">밤하늘 🌌</button>
-              <button class="theme-btn" data-theme="theme-red">크림슨 레드 🧣</button>
-              <button class="theme-btn" data-theme="theme-green">포레스트 그린 🌲</button>
-            </div>
-          </div>
-          <div class="input-group">
-            <label for="cardMessage">메시지 내용</label>
-            <textarea id="cardMessageInput" rows="4" maxlength="200">새하얀 눈처럼 포근하고 은은한 종소리처럼 평화로운 성탄절 보내시길 바랍니다. 언제나 건강하시고 새해에도 축복이 가득하길 기원합니다!</textarea>
-          </div>
-          <div class="card-actions">
-            <button id="btnCopyCard" class="btn-action">
-              <i class="fa-regular fa-copy"></i> 메시지 복사하기
-            </button>
-            <button id="btnSoundJingle" class="btn-action secondary">
-              <i class="fa-solid fa-bell"></i> 벨소리 울리기
-            </button>
-          </div>
-        </div>
-
-        <!-- Live Card Preview -->
-        <div class="card-preview-wrapper">
-          <div class="holiday-card theme-night" id="holidayCardPreview">
-            <div class="card-corner corner-tl">❄</div>
-            <div class="card-corner corner-tr">❄</div>
-            <div class="card-corner corner-bl">❄</div>
-            <div class="card-corner corner-br">❄</div>
-
-            <div class="card-inner">
-              <div class="card-to">To. <span id="previewTo">사랑하는 가족 & 친구들</span></div>
-              <div class="card-graphic">
-                <span class="preview-emoji">🎄 ⛄ 🎁</span>
+        <!-- Right Column: Double-Bezel Nativity Panorama Showcase -->
+        <div class="hero-visual" data-reveal style="--index: 2">
+          <div class="bezel-outer hero-frame">
+            <div class="bezel-inner hero-frame-inner">
+              <div class="hero-artwork-wrap">
+                <img
+                  src="assets/images/nativity_scene.svg"
+                  alt="베들레헴의 별빛 아래 마구간의 아기 예수님과 별을 따라온 동방 박사들 일러스트"
+                  decoding="async"
+                  class="hero-artwork-img"
+                >
               </div>
-              <h4 class="card-greeting christmas-font">Merry Christmas</h4>
-              <p class="card-body-text" id="previewMessage">
-                새하얀 눈처럼 포근하고 은은한 종소리처럼 평화로운 성탄절 보내시길 바랍니다. 언제나 건강하시고 새해에도 축복이 가득하길 기원합니다!
+              <div class="hero-artwork-caption">
+                <div class="caption-meta">
+                  <iconify-icon icon="solar:star-fall-minimalistic-2-linear"></iconify-icon>
+                  <span>BETHLEHEM · LUKE 2:11</span>
+                </div>
+                <p>오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         2. Asymmetrical Bento Grid — The Holy Nativity
+         =================================================== -->
+    <section id="nativity" class="section-block">
+      <div class="container">
+        <div class="section-intro-left" data-reveal style="--index: 0">
+          <div class="eyebrow-pill">
+            <iconify-icon icon="solar:stars-minimalistic-linear"></iconify-icon>
+            <span>THE REASON FOR THE SEASON</span>
+          </div>
+          <h2 class="section-heading">마구간의 기적과<br>동방 박사들의 경배</h2>
+          <p class="section-subcopy">
+            성탄절의 본질은 화려한 장식 너머, 가장 겸손한 자리로 오신 사랑과 평화의 약속에 있습니다.
+          </p>
+        </div>
+
+        <!-- Asymmetric Bento Grid (7 / 5 split) -->
+        <div class="bento-grid-nativity">
+          <!-- Large Bento Card: 마구간의 기적 -->
+          <article class="bezel-outer bento-span-7" data-reveal style="--index: 1">
+            <div class="bezel-inner bento-card-content">
+              <div class="bento-media-wrap">
+                <img
+                  src="assets/images/manger_scene.svg"
+                  alt="마구간 말구유에 누이신 아기 예수님과 마리아, 요셉 일러스트"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="bento-body">
+                <div class="card-eyebrow">
+                  <iconify-icon icon="solar:home-smile-angle-linear"></iconify-icon>
+                  <span>THE HOLY MANGER</span>
+                </div>
+                <h3>가장 낮고 따뜻한 곳, 마구간의 기적</h3>
+                <p>
+                  여관에 머물 곳조차 없던 베들레헴의 밤, 아기 예수님은 포대기에 싸여 소박한 말구유에 누이셨습니다.
+                  마리아와 요셉이 경외와 사랑으로 아기를 바라보는 그 자리에 온 세상을 밝히는 평화의 빛이 임했습니다.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Column Stack: 동방 박사들 + 성경 말씀 카드 -->
+          <div class="bento-stack-5">
+            <article class="bezel-outer" data-reveal style="--index: 2">
+              <div class="bezel-inner bento-card-content compact">
+                <div class="bento-media-wrap">
+                  <img
+                    src="assets/images/wise_men.svg"
+                    alt="베들레헴의 별을 따라 낙타를 타고 사막을 건너는 세 명의 동방 박사들 일러스트"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+                <div class="bento-body">
+                  <div class="card-eyebrow">
+                    <iconify-icon icon="solar:crown-star-linear"></iconify-icon>
+                    <span>THE THREE MAGI</span>
+                  </div>
+                  <h3>별을 따라온 동방 박사들의 여정</h3>
+                  <p>
+                    동방에서 거대한 별을 보고 사막을 건너온 세 현자는 황금과 유향, 몰약을 예물로 드리며 아기 예수님께 엎드려 경배했습니다.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="bezel-outer scripture-card" data-reveal style="--index: 3">
+              <div class="bezel-inner scripture-inner">
+                <span class="scripture-icon" aria-hidden="true">
+                  <iconify-icon icon="solar:book-bookmark-linear"></iconify-icon>
+                </span>
+                <blockquote>
+                  "지극히 높은 곳에서는 하나님께 영광이요 땅에서는 하나님이 기뻐하신 사람들 중에 평화로다"
+                </blockquote>
+                <cite>누가복음 2장 14절</cite>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         3. Macro Typography Band — Christmas D-Day Countdown
+         =================================================== -->
+    <section id="countdown" class="section-block countdown-band">
+      <div class="container">
+        <div class="bezel-outer countdown-shell" data-reveal style="--index: 0">
+          <div class="bezel-inner countdown-inner">
+            <div class="countdown-header">
+              <div class="eyebrow-pill">
+                <iconify-icon icon="solar:clock-circle-linear"></iconify-icon>
+                <span>CHRISTMAS COUNTDOWN</span>
+              </div>
+              <h2 class="section-heading">성탄절까지 남은 설레는 시간</h2>
+              <p class="countdown-status" id="countdownMessage">다가오는 12월 25일 자정을 향해 시간이 흐르고 있습니다.</p>
+            </div>
+
+            <div class="countdown-grid" role="timer" aria-live="polite">
+              <div class="cd-unit">
+                <span class="cd-number" id="cd-days">00</span>
+                <span class="cd-label">DAYS</span>
+              </div>
+              <div class="cd-sep" aria-hidden="true">:</div>
+              <div class="cd-unit">
+                <span class="cd-number" id="cd-hours">00</span>
+                <span class="cd-label">HOURS</span>
+              </div>
+              <div class="cd-sep" aria-hidden="true">:</div>
+              <div class="cd-unit">
+                <span class="cd-number" id="cd-minutes">00</span>
+                <span class="cd-label">MINUTES</span>
+              </div>
+              <div class="cd-sep" aria-hidden="true">:</div>
+              <div class="cd-unit">
+                <span class="cd-number" id="cd-seconds">00</span>
+                <span class="cd-label">SECONDS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         4. Editorial Split — Magic Gift Box & Fortune
+         =================================================== -->
+    <section id="gift-section" class="section-block">
+      <div class="container">
+        <div class="split-layout gift-split">
+          <!-- Left: Interactive Gift Stage -->
+          <div class="bezel-outer gift-stage-shell" data-reveal style="--index: 0">
+            <div class="bezel-inner gift-stage-inner">
+              <div class="gift-box-interactive" id="giftBox" role="button" tabindex="0" aria-label="성탄 선물 상자 열기">
+                <div class="gift-box-lid" id="giftLid">
+                  <div class="gift-bow-svg" aria-hidden="true">
+                    <span class="bow-loop left"></span>
+                    <span class="bow-loop right"></span>
+                    <span class="bow-knot"></span>
+                  </div>
+                </div>
+                <div class="gift-box-body">
+                  <div class="ribbon-v"></div>
+                  <div class="ribbon-h"></div>
+                </div>
+              </div>
+              <p class="gift-stage-hint">
+                <iconify-icon icon="solar:cursor-linear"></iconify-icon>
+                <span>상자를 클릭해 성탄 축복 메시지를 확인하세요</span>
               </p>
-              <div class="card-from">From. <span id="previewFrom">산타의 작은 요정</span></div>
+            </div>
+          </div>
+
+          <!-- Right: Copy & Revealed Fortune Card -->
+          <div class="gift-info-col" data-reveal style="--index: 1">
+            <div class="eyebrow-pill">
+              <iconify-icon icon="solar:gift-linear"></iconify-icon>
+              <span>HOLIDAY BLESSING</span>
+            </div>
+            <h2 class="section-heading">오늘 당신에게 전하는<br>작은 성탄 선물</h2>
+            <p class="section-subcopy">
+              선물 상자를 열면 한 해를 따뜻하게 마무리할 수 있는 축복의 문장과 행운의 겨울 아이템이 도착합니다.
+            </p>
+
+            <!-- Idle Prompt -->
+            <div class="bezel-outer fortune-placeholder" id="fortunePlaceholder">
+              <div class="bezel-inner fortune-placeholder-inner">
+                <iconify-icon icon="solar:magic-stick-3-linear"></iconify-icon>
+                <p>왼쪽 선물 상자를 클릭하면 이 자리에 축복 카드가 열립니다.</p>
+              </div>
+            </div>
+
+            <!-- Revealed Fortune Card -->
+            <div class="bezel-outer fortune-card hidden" id="fortuneCard">
+              <div class="bezel-inner fortune-card-inner">
+                <div class="fortune-header-row">
+                  <span class="card-eyebrow">
+                    <iconify-icon icon="solar:star-shine-linear"></iconify-icon>
+                    <span>TODAY'S MESSAGE</span>
+                  </span>
+                </div>
+                <h3 class="fortune-title" id="fortuneTitle">따스한 온기와 평안</h3>
+                <p class="fortune-text" id="fortuneText"></p>
+                <div class="fortune-item-box">
+                  <span class="lucky-key">추천 겨울 아이템</span>
+                  <span class="lucky-val" id="fortuneItem">시나몬 향 핫초콜릿</span>
+                </div>
+                <button type="button" class="cta-pill cta-ghost compact-cta" id="btnResetGift">
+                  <span>다른 메시지 뽑기</span>
+                  <span class="cta-icon-circle">
+                    <iconify-icon icon="solar:restart-linear"></iconify-icon>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         5. Asymmetric Bento — Interactive Wish Tree & Board
+         =================================================== -->
+    <section id="wish-section" class="section-block">
+      <div class="container">
+        <div class="section-intro-left" data-reveal style="--index: 0">
+          <div class="eyebrow-pill">
+            <iconify-icon icon="solar:stars-line-linear"></iconify-icon>
+            <span>CHRISTMAS WISH TREE</span>
+          </div>
+          <h2 class="section-heading">소원을 담아 트리에<br>불빛을 밝혀보세요</h2>
+          <p class="section-subcopy">
+            남겨주신 소원은 오너먼트 불빛이 되어 트리에 걸리며, 브라우저에 안전하게 보관됩니다.
+          </p>
+        </div>
+
+        <div class="wish-bento-grid">
+          <!-- Left: Interactive Tree Canvas -->
+          <div class="bezel-outer tree-shell" data-reveal style="--index: 1">
+            <div class="bezel-inner tree-inner">
+              <div class="tree-visual">
+                <button type="button" class="tree-star-btn" id="treeStar" aria-label="트리 꼭대기 별 클릭하여 종소리 울리기">
+                  <iconify-icon icon="solar:star-bold-duotone"></iconify-icon>
+                </button>
+                <div class="tree-layer layer-1"></div>
+                <div class="tree-layer layer-2"></div>
+                <div class="tree-layer layer-3"></div>
+                <div class="tree-trunk"></div>
+                <div class="tree-decorations" id="treeDecorations" aria-hidden="true"></div>
+              </div>
+              <p class="tree-caption">
+                <iconify-icon icon="solar:music-note-2-linear"></iconify-icon>
+                <span>꼭대기의 별을 누르면 맑은 종소리가 울립니다</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Wish Form & Saved List -->
+          <div class="bezel-outer wish-board-shell" data-reveal style="--index: 2">
+            <div class="bezel-inner wish-board-inner">
+              <form id="wishForm" class="wish-form">
+                <div class="form-header">
+                  <h3>소원 남기기</h3>
+                  <span class="form-helper">최대 100자</span>
+                </div>
+                <div class="form-row-grid">
+                  <input type="text" id="wishAuthor" placeholder="이름 또는 닉네임" maxlength="12" required>
+                  <select id="wishColor" aria-label="오너먼트 색상 선택">
+                    <option value="gold">샴페인 골드</option>
+                    <option value="crimson">딥 크림슨</option>
+                    <option value="sage">포레스트 세이지</option>
+                    <option value="ivory">스노우 아이보리</option>
+                  </select>
+                </div>
+                <textarea id="wishMessage" placeholder="다가오는 새해와 성탄절에 이루고 싶은 소원을 적어주세요." maxlength="100" rows="3" required></textarea>
+                <button type="submit" class="cta-pill cta-primary full-cta">
+                  <span>트리에 소원 걸기</span>
+                  <span class="cta-icon-circle">
+                    <iconify-icon icon="solar:plain-2-linear"></iconify-icon>
+                  </span>
+                </button>
+              </form>
+
+              <div class="wish-list-section">
+                <div class="wish-list-bar">
+                  <h4>걸려있는 소원 <span class="count-pill" id="wishCount">0</span></h4>
+                  <button type="button" id="btnClearWishes" class="btn-icon-subtle" title="소원 목록 초기화" aria-label="소원 목록 초기화">
+                    <iconify-icon icon="solar:trash-bin-minimalistic-linear"></iconify-icon>
+                  </button>
+                </div>
+                <div class="wish-items-scroll" id="wishList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         6. Editorial Split — Festive Card Maker
+         =================================================== -->
+    <section id="card-section" class="section-block">
+      <div class="container">
+        <div class="section-intro-left" data-reveal style="--index: 0">
+          <div class="eyebrow-pill">
+            <iconify-icon icon="solar:letter-opened-linear"></iconify-icon>
+            <span>BESPOKE HOLIDAY CARD</span>
+          </div>
+          <h2 class="section-heading">마음을 전하는<br>성탄 축하 카드 만들기</h2>
+          <p class="section-subcopy">
+            소중한 가족과 지인에게 보낼 인사말을 작성하고, 원하는 카드 테마로 미리본 뒤 간편하게 복사해 전달하세요.
+          </p>
+        </div>
+
+        <div class="split-layout card-maker-split">
+          <!-- Left: Card Controls -->
+          <div class="bezel-outer" data-reveal style="--index: 1">
+            <div class="bezel-inner card-controls-inner">
+              <div class="field-group">
+                <label for="cardReceiver">받는 사람 (To)</label>
+                <input type="text" id="cardReceiver" value="사랑하는 가족과 친구들에게" maxlength="24">
+              </div>
+              <div class="field-group">
+                <label for="cardSender">보내는 사람 (From)</label>
+                <input type="text" id="cardSender" value="하윤서 드림" maxlength="20">
+              </div>
+              <div class="field-group">
+                <label>카드 테마 선택</label>
+                <div class="theme-selector" role="group" aria-label="카드 테마">
+                  <button type="button" class="theme-chip active" data-theme="theme-obsidian">미드나잇 골드</button>
+                  <button type="button" class="theme-chip" data-theme="theme-burgundy">딥 버건디</button>
+                  <button type="button" class="theme-chip" data-theme="theme-pine">윈터 파인</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="cardMessageInput">축하 메시지</label>
+                <textarea id="cardMessageInput" rows="4" maxlength="200">올 한 해 함께해 주셔서 진심으로 감사합니다. 베들레헴의 고요한 별빛처럼 평화롭고 따뜻한 성탄절 보내시길 바라며, 다가오는 새해에도 건강과 기쁨이 가득하길 기원합니다.</textarea>
+              </div>
+              <div class="card-btn-row">
+                <button type="button" id="btnCopyCard" class="cta-pill cta-primary">
+                  <span>인사말 복사하기</span>
+                  <span class="cta-icon-circle">
+                    <iconify-icon icon="solar:copy-linear"></iconify-icon>
+                  </span>
+                </button>
+                <button type="button" id="btnSoundJingle" class="cta-pill cta-ghost compact-cta">
+                  <span>종소리 울리기</span>
+                  <span class="cta-icon-circle">
+                    <iconify-icon icon="solar:bell-bing-linear"></iconify-icon>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Double-Bezel Postcard Preview -->
+          <div class="card-preview-col" data-reveal style="--index: 2">
+            <div class="bezel-outer postcard-bezel">
+              <div class="bezel-inner holiday-card theme-obsidian" id="holidayCardPreview">
+                <div class="postcard-top-row">
+                  <span class="postcard-to">To. <strong id="previewTo">사랑하는 가족과 친구들에게</strong></span>
+                  <span class="postcard-stamp" aria-hidden="true">
+                    <iconify-icon icon="solar:star-shine-bold-duotone"></iconify-icon>
+                  </span>
+                </div>
+
+                <div class="postcard-center">
+                  <span class="postcard-edition">WINTER 2026</span>
+                  <h3 class="postcard-title">Merry Christmas</h3>
+                  <p class="postcard-body" id="previewMessage">
+                    올 한 해 함께해 주셔서 진심으로 감사합니다. 베들레헴의 고요한 별빛처럼 평화롭고 따뜻한 성탄절 보내시길 바라며, 다가오는 새해에도 건강과 기쁨이 가득하길 기원합니다.
+                  </p>
+                </div>
+
+                <div class="postcard-bottom-row">
+                  <span class="postcard-verse">Peace on Earth</span>
+                  <span class="postcard-from">From. <strong id="previewFrom">하윤서 드림</strong></span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -347,33 +529,41 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-snow-drift"></div>
-    <div class="footer-content">
-      <div class="footer-icons">
-        <span>🎄</span>
-        <span>⛄</span>
-        <span>🦌</span>
-        <span>⭐</span>
-        <span>🎁</span>
+  <!-- Minimal Luxury Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <a href="#hero" class="nav-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <iconify-icon icon="solar:star-shine-bold-duotone"></iconify-icon>
+          </span>
+          <span class="brand-name">NOEL 2026</span>
+        </a>
+        <p class="footer-tagline">지극히 높은 곳에서는 하나님께 영광이요 땅에서는 평화로다.</p>
       </div>
-      <p class="footer-main-text">
-        Wishing you peace, joy, and happiness this Christmas and throughout the coming year.
-      </p>
-      <p class="footer-sub-text">
-        © 2026 Merry Christmas One-Page Experience. Handcrafted with HTML5, CSS3 & JavaScript.
-      </p>
-      <a href="#hero" class="btn-back-to-top" title="맨 위로 가기">
-        <i class="fa-solid fa-chevron-up"></i>
-      </a>
+
+      <div class="footer-links">
+        <a href="#nativity">예수님 탄생</a>
+        <a href="#countdown">카운트다운</a>
+        <a href="#gift-section">선물 상자</a>
+        <a href="#wish-section">소원 트리</a>
+        <a href="#card-section">축하 카드</a>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 NOEL Christmas Experience. Crafted with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+        <a href="#hero" class="btn-top-pill" aria-label="페이지 최상단으로 이동">
+          <span>맨 위로</span>
+          <iconify-icon icon="solar:arrow-up-linear"></iconify-icon>
+        </a>
+      </div>
     </div>
   </footer>
 
-  <!-- Notification Toast -->
-  <div id="toast" class="toast">메시지가 복사되었습니다!</div>
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Custom JavaScript -->
+  <!-- Interactive Engine -->
   <script src="script.js"></script>
 </body>
 </html>
